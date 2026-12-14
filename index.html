@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>朋友圈嘴替 · 发圈不知道写啥？我替你说</title>
+    <meta name="description" content="选个场景和风格，一键生成朋友圈、小红书文案和配图卡片。360 条本地文案库，3 条备选，还有收藏夹和历史记录。">
+    <meta name="theme-color" content="#e9e2d8">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e5634d'/%3E%3Cpath d='M17 21h30v19H34l-9 8v-8h-8z' fill='white'/%3E%3Ccircle cx='27' cy='30' r='2.5' fill='%23e5634d'/%3E%3Ccircle cx='37' cy='30' r='2.5' fill='%23e5634d'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <header class="masthead">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span aria-hidden="true">✳</span> 你的随身灵感搭子</p>
+          <h1 class="hero-title">
+            <span class="hero-line">生活负责精彩，</span>
+            <span class="hero-line">文案<span class="hero-accent">我来安排</span>。</span>
+          </h1>
+          <p class="hero-subtitle">发圈不知道写啥？我替你说 <span aria-hidden="true">✌️</span></p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg class="hero-sticker" viewBox="0 0 120 120" focusable="false">
+            <path class="sticker-face" d="M63 12c25-4 45 13 44 37-1 23-19 41-43 42-24 1-44-14-46-35-2-21 18-39 45-44z"></path>
+            <circle class="sticker-dot" cx="47" cy="55" r="3.3"></circle>
+            <circle class="sticker-dot" cx="76" cy="53" r="3.3"></circle>
+            <path class="sticker-smile" d="M45 73c8 8 23 8 31-2"></path>
+            <path class="sticker-star coral" d="M98 16l2.7 6.8 6.8 2.7-6.8 2.7L98 35l-2.7-6.8L88.5 25.5l6.8-2.7z"></path>
+            <path class="sticker-star matcha" d="M16 36l1.7 4.3 4.3 1.7-4.3 1.7L16 48l-1.7-4.3L10 42l4.3-1.7z"></path>
+            <path class="sticker-spark" d="M108 58l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1z"></path>
+          </svg>
+          <span class="hero-bubble">懂你！♡</span>
+          <span class="hero-star hero-star-a">✦</span>
+          <span class="hero-star hero-star-b">✧</span>
+        </div>
+        <div class="hero-foot">
+          <span>一点网感，一点态度</span>
+          <span>100% 本地灵感 ✨</span>
+        </div>
+      </header>
+
+      <main class="app-main" id="appMain">
+        <section class="view is-active" id="view-create" data-view="create" aria-labelledby="createHeading">
+          <h2 class="sr-only" id="createHeading">生成文案</h2>
+
+          <div class="studio-card">
+            <div class="step-block">
+              <div class="step-heading">
+                <h3 class="step-title"><span class="step-index">01</span>今天，想分享什么？</h3>
+                <span class="step-aside">选个场景</span>
+              </div>
+              <div class="scene-scroller" id="sceneScroller" role="group" aria-label="选择场景"></div>
+            </div>
+
+            <div class="step-divider" aria-hidden="true"></div>
+
+            <div class="step-block">
+              <div class="step-heading">
+                <h3 class="step-title"><span class="step-index">02</span>今天的说话人设</h3>
+                <span class="step-aside">选个风格</span>
+              </div>
+              <div class="style-grid" id="styleGrid" role="group" aria-label="选择风格"></div>
+            </div>
+
+            <div class="detail-field">
+              <label for="detailInput">加点细节 <span>（选填）</span></label>
+              <div class="detail-input-wrap">
+                <span class="detail-icon" aria-hidden="true">✍️</span>
+                <input id="detailInput" name="detail" type="text" maxlength="36" autocomplete="off" placeholder="例如：地点=大理，天气=晴天" aria-describedby="detailHelp">
+                <span class="detail-count" id="detailCount" aria-hidden="true">0/36</span>
+              </div>
+              <p class="field-help" id="detailHelp">写个目的地，比如「大理」。也可以写「地点=大理，天气=晴天」。</p>
+            </div>
+
+            <button class="generate-btn" id="generateBtn" type="button">
+              <span class="generate-spark" aria-hidden="true">✦</span>
+              <span>生成我的文案</span>
+              <span class="generate-divider" aria-hidden="true">｜</span>
+              <span class="generate-sub">灵感，来！</span>
+            </button>
+            <p class="generate-note">不用绞尽脑汁，你的生活本来就很值得分享。</p>
+          </div>
+
+          <section class="result-section" id="resultSection" hidden aria-labelledby="resultHeading">
+            <div class="result-heading">
+              <div class="result-heading-copy">
+                <span class="section-kicker">今日嘴替</span>
+                <h2 id="resultHeading">你的灵感小纸条 ✍️</h2>
+                <span class="result-meta" id="resultMeta"></span>
+              </div>
+              <div class="note-nav" role="group" aria-label="切换文案">
+                <button class="note-nav-btn" id="prevBtn" type="button" aria-label="上一条" disabled>&lt;</button>
+                <span class="note-nav-count" id="slideCount">01 / 03</span>
+                <button class="note-nav-btn" id="nextBtn" type="button" aria-label="下一条" disabled>&gt;</button>
+              </div>
+            </div>
+
+            <div class="carousel-shell">
+              <div class="result-track" id="resultTrack" role="list" aria-label="三条文案备选"></div>
+            </div>
+
+            <div class="carousel-foot">
+              <div class="result-dots" id="resultDots" aria-label="切换文案"></div>
+              <span class="swipe-hint">左右滑动</span>
+            </div>
+
+            <div class="result-actions" id="resultActions">
+              <div class="action-row">
+                <button class="action-btn" id="copyBtn" type="button">
+                  <span aria-hidden="true">📋</span>
+                  <span>复制</span>
+                </button>
+                <button class="action-btn" id="refreshBtn" type="button">
+                  <span aria-hidden="true">🔄</span>
+                  <span>换一条</span>
+                </button>
+                <button class="action-btn" id="favBtn" type="button" aria-pressed="false">
+                  <span class="fav-glyph" id="favIcon" aria-hidden="true">🤍</span>
+                  <span id="favLabel">收藏</span>
+                </button>
+              </div>
+              <button class="poster-row-btn" id="posterBtn" type="button">
+                <span class="poster-row-icon" aria-hidden="true">🖼️</span>
+                <span>把这句话，变成一张卡片</span>
+                <span class="poster-row-hint">可下载</span>
+              </button>
+            </div>
+
+            <p class="result-warm-note">朋友圈不用完美，快乐和你都可以随时出现。</p>
+          </section>
+
+          <div class="library-note">
+            <span class="library-icon" aria-hidden="true">✦</span>
+            <p><strong>360 条</strong>本地嘴替文案，藏在你的手机里。不联网，也能好好说话。</p>
+          </div>
+        </section>
+
+        <section class="view" id="view-favorites" data-view="favorites" aria-labelledby="favoritesHeading" hidden>
+          <div class="page-heading">
+            <div>
+              <span class="section-kicker">喜欢的话</span>
+              <h2 id="favoritesHeading">收藏夹</h2>
+              <p>存下此刻的心动，发圈时随时来抄。</p>
+            </div>
+            <span class="count-badge" id="favoritesCount">0 条</span>
+          </div>
+          <div class="collection-list" id="favoritesList"></div>
+          <div class="empty-state" id="favoritesEmpty" hidden>
+            <div class="empty-art" aria-hidden="true">
+              <span>🫶</span>
+              <i></i><i></i><i></i>
+            </div>
+            <h3>还没有心动句子</h3>
+            <p>遇到喜欢的文案，点一下「收藏」就能留住它。</p>
+            <button class="empty-cta" type="button" data-go-create>去生成一句</button>
+          </div>
+        </section>
+
+        <section class="view" id="view-history" data-view="history" aria-labelledby="historyHeading" hidden>
+          <div class="page-heading">
+            <div>
+              <span class="section-kicker">最近说过的话</span>
+              <h2 id="historyHeading">历史记录</h2>
+              <p>保留最近 30 次生成，旧句子也有回声。</p>
+            </div>
+            <button class="text-btn danger-text" id="clearHistoryBtn" type="button">清空</button>
+          </div>
+          <div class="collection-list history-list" id="historyList"></div>
+          <div class="empty-state" id="historyEmpty" hidden>
+            <div class="empty-art history-art" aria-hidden="true">
+              <span>🗂️</span>
+              <i></i><i></i><i></i>
+            </div>
+            <h3>还没有生成记录</h3>
+            <p>第一次开口总是有点难，选个场景我帮你。</p>
+            <button class="empty-cta" type="button" data-go-create>去生成一句</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>2026 Qoder 高校创造力大赛 · LifeHack 作品 · Made with Qoder</p>
+        <p class="footer-meta">纯前端 · 360 条本地文案 · 收藏仅存于浏览器</p>
+      </footer>
+
+      <nav class="tabbar" aria-label="主导航">
+        <button class="tab is-active" type="button" data-tab="create" aria-current="page">
+          <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z"></path>
+          </svg>
+          <span>生成</span>
+        </button>
+        <button class="tab" type="button" data-tab="favorites">
+          <span class="tab-icon-wrap">
+            <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.6 4.8a5.4 5.4 0 0 0-7.7 0L12 5.7l-.9-.9a5.4 5.4 0 0 0-7.7 7.7l.9.9L12 21l7.7-7.6.9-.9a5.4 5.4 0 0 0 0-7.7z"></path>
+            </svg>
+            <span class="tab-count" id="favTabCount" hidden>0</span>
+          </span>
+          <span>收藏夹</span>
+        </button>
+        <button class="tab" type="button" data-tab="history">
+          <span class="tab-icon-wrap">
+            <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5"></circle>
+              <path d="M12 7.5v5l3.2 2"></path>
+            </svg>
+            <span class="tab-count" id="historyTabCount" hidden>0</span>
+          </span>
+          <span>历史记录</span>
+        </button>
+      </nav>
+    </div>
+
+    <dialog class="app-dialog poster-dialog" id="posterDialog" aria-labelledby="posterTitle">
+      <div class="dialog-sheet">
+        <div class="dialog-head">
+          <div>
+            <span class="section-kicker">配图卡片</span>
+            <h2 id="posterTitle">把这句话发出去</h2>
+          </div>
+          <button class="icon-btn" type="button" data-dialog-close aria-label="关闭配图卡片">✕</button>
+        </div>
+
+        <div class="poster-preview-wrap">
+          <canvas id="posterCanvas" width="1080" height="1440" aria-label="配图卡片预览"></canvas>
+          <span class="poster-size-tag">1080 × 1440</span>
+        </div>
+
+        <div class="layout-switcher" id="layoutSwitcher" role="group" aria-label="切换卡片版式"></div>
+
+        <div class="poster-tools">
+          <label class="ghost-btn upload-btn">
+            <span aria-hidden="true">📷</span>
+            上传我的照片
+            <input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <button class="ghost-btn" id="removePhotoBtn" type="button" hidden>移除照片</button>
+        </div>
+
+        <button class="download-btn" id="downloadBtn" type="button">
+          <span aria-hidden="true">⬇️</span>
+          下载图片
+        </button>
+        <p class="poster-hint">照片会被铺成半透明背景 · 右下角有水印「朋友圈嘴替」</p>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog mini-dialog" id="eggDialog" aria-labelledby="eggTitle">
+      <div class="dialog-sheet egg-sheet">
+        <span class="egg-emoji" aria-hidden="true">😤</span>
+        <h2 id="eggTitle">你好挑剔哦😤</h2>
+        <p class="egg-question">要不自己写？</p>
+        <p class="mini-note">已经换了 10 次啦，嘴替的灵感库存也需要喘口气。</p>
+        <button class="download-btn" id="eggWriteBtn" type="button">好吧，我自己来</button>
+        <button class="text-btn" type="button" data-dialog-close>再让嘴替想想</button>
+      </div>
+    </dialog>
+
+    <dialog class="app-dialog mini-dialog" id="clearDialog" aria-labelledby="clearTitle">
+      <div class="dialog-sheet egg-sheet">
+        <span class="egg-emoji small" aria-hidden="true">🗑️</span>
+        <h2 id="clearTitle">清空历史记录？</h2>
+        <p class="mini-note">清空之后就找不回来啦，收藏夹里的句子不会受影响。</p>
+        <div class="confirm-row">
+          <button class="ghost-btn" type="button" data-dialog-close>再想想</button>
+          <button class="download-btn danger-btn" id="confirmClearBtn" type="button">清空记录</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="srLive" aria-live="polite"></div>
+
+    <noscript>
+      <div class="noscript-note">朋友圈嘴替需要 JavaScript 才能生成文案哦。</div>
+    </noscript>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
